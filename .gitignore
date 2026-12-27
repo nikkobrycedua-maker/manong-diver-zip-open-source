@@ -1,0 +1,4 @@
+node_modules/
+windows-app/game/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manong Diver</title>
+<meta name="description" content="A first- and third-person 3D ocean diving game played in the browser. You check your gear on a Philippine outrigger boat, jump in, and swim down past real animals placed at the depths where they live, with a flashlight, a live depth meter and a logbook. Three sets of gear (scuba, a deep-diving suit and a small submarine) take you to the bottom of the Challenger Deep, past more than 150 kinds of animals. Stylized, colourful near the surface and dark in the deep. Similar in idea to a deep sea scroll page, but as a game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/laptop.css">
+<link rel="stylesheet" href="css/options.css">
+<link rel="modulepreload" href="js/load.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/geo.js"><link rel="modulepreload" href="js/vendor/three.module.min.js"><link rel="modulepreload" href="js/vendor/three.core.min.js"><link rel="modulepreload" href="js/vendor/GLTFLoader.js">
+<script>if (location.protocol === 'file:') addEventListener('DOMContentLoaded', function () { document.getElementById('load').innerHTML = '<div style="position:absolute;inset:0;display:grid;place-content:center;gap:12px;padding:24px;text-align:center;font:20px/1.4 sans-serif;color:#fff7e2;background:#04222f"><b style="font-size:28px">This game needs a web address</b><span>A browser does not let it load its files when you open index.html with a double click.<br>Upload the whole folder to a web host, or start a small web server in it. README.md says how.</span></div>'; });</script>
+</head>
+<body data-mode="title" class="loading">
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="mask" aria-hidden="true"></div>
+<div id="fade" aria-hidden="true"></div>
+<div id="white" aria-hidden="true"></div>
+
+<section id="load" aria-label="Loading the game">
+  <div class="sea" aria-hidden="true"></div>
+  <div class="air" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ruler" aria-hidden="true"><ol><li>Sunlight zone</li><li>Twilight zone</li><li>Midnight zone</li><li>Abyss</li><li>Hadal zone</li></ol><div class="tag"><p><b>10,935</b> m</p></div></div>
+  <b class="logo">Manong<br>Diver</b>
+  <p id="loadSay" role="status">Loading the game</p>
+  <div class="row"><div class="meter" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><b class="pct">0%</b></div>
+  <p class="go" hidden><button type="button"></button><span></span></p>
+</section>
+
+<main id="title">
+  <h1>Manong<br>Diver</h1>
+  <p>Check your gear, jump off the boat, and see who lives at every depth.</p>
+  <div class="go"><button id="start" class="big">Go aboard</button><button id="tFit" type="button">Customize</button><button id="tSet" type="button">Settings</button></div>
+  <p id="saved"></p>
+  <p id="behind" role="status" hidden></p>
+  <p id="lost" hidden>Some 3D models did not arrive, so you see simpler ones. Reload the page to try again.</p>
+  <dl id="keys">
+    <div><dt>Mouse</dt><dd>Look around</dd></div><div><dt data-key="KeyW KeyA KeyS KeyD">W A S D</dt><dd>Move</dd></div><div><dt data-key="Space KeyC">Space C</dt><dd>Up / down</dd></div>
+    <div><dt data-key="ShiftLeft">Shift</dt><dd>Go faster</dd></div><div><dt data-key="KeyE">E</dt><dd>Use</dd></div><div><dt data-key="Digit1 Digit2 Digit3 Digit4 Digit5">1 2 3 4 5</dt><dd>Your items, flashlight on 1</dd></div><div><dt data-key="KeyZ">Z</dt><dd>Hold to look closer</dd></div><div><dt data-key="KeyV">V</dt><dd>First or third person</dd></div><div><dt data-key="KeyL">L</dt><dd>Logbook</dd></div><div><dt data-key="KeyM">M</dt><dd>Map</dd></div><div><dt data-key="KeyI">I</dt><dd>About the animal</dd></div><div><dt data-key="KeyH">H</dt><dd>Show or hide the keys</dd></div><div><dt data-key="KeyO">O</dt><dd>Settings</dd></div>
+  </dl>
+</main>
+
+<div id="hud">
+  <div id="cross"></div>
+  <div id="marks"></div>
+  <section id="check" aria-live="polite"><h2></h2><ol></ol></section>
+  <section id="gauge" aria-label="Depth"><canvas id="ladder"></canvas><div id="depth"><b>0</b><span>m</span></div><div id="press"></div></section>
+  <section id="zone" aria-live="polite"><b></b><span></span></section>
+  <section id="won" role="status"><img hidden alt=""><div><em></em><b></b><span></span></div></section>
+  <article id="story" aria-live="polite" aria-hidden="true"><h2></h2><div class="txt"></div><button>Close</button></article>
+  <article id="card" aria-live="polite"><figure><img hidden alt=""><canvas width="480" height="184"></canvas><figcaption></figcaption></figure><div><h2></h2><em></em><p></p><small></small><button id="cardMore">More about it <kbd data-key="KeyI">I</kbd></button></div></article>
+  <button id="compass" aria-label="Open the map"><canvas id="strip"></canvas><span id="where"></span></button>
+  <button id="act"></button>
+  <nav id="bar"><button id="bLog">Logbook <b id="count"></b></button><button id="bView">First person</button><button id="bUp">Back to boat</button><button id="bSnd">Sound on</button><button id="bSet" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></nav>
+  <p id="subs" aria-live="polite"></p>
+  <p id="seat"><span><kbd data-key="Digit5">5</kbd> <b>Stand up</b></span><span><kbd data-key="KeyB">B</kbd> Back to boat</span></p>
+  <section id="radio" aria-label="Radio" hidden><div class="face" role="img"></div><header><h2></h2><em></em></header><div class="air"><span class="sign">Radio</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><p class="say" aria-live="polite"></p><ul class="ask"></ul><footer><button class="bye" type="button">End conversation <kbd>Esc</kbd></button></footer></section>
+  <aside id="keysNow" aria-label="Keys you can use now" hidden></aside>
+  <div id="items" role="toolbar" aria-label="Your items"></div>
+  <div id="stick"><i></i></div>
+  <div id="pad"><button id="pUp">Up</button><button id="pFast">Fast</button><button id="pDn">Down</button><button id="pZoom">Zoom</button></div>
+</div>
+
+<dialog id="gear"><h2>Pick your gear</h2><div id="rigs"></div><p><button id="skip">Unlock all gear now</button> <span>Or earn each one by diving as deep as your gear goes.</span></p></dialog>
+<dialog id="options" aria-label="Settings"></dialog>
+<dialog id="custom" aria-label="Customize"></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cbf" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></svg>
+<dialog id="log" aria-label="Logbook">
+<div id="scr" tabindex="-1">
+  <nav id="rail">
+    <h2>Logbook</h2>
+    <div role="tablist" aria-label="Logbook pages"><button role="tab" type="button" id="tMap" aria-controls="pMap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><b>Map</b><span id="nMap"></span></button><button role="tab" type="button" id="tAni" aria-controls="pAni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 10-6 14-1l4-3v8l-4-3c-4 5-11 4-14-1zM7.5 11h.01"/></svg><b>Animals</b><span id="nAni"></span></button><button role="tab" type="button" id="tHis" aria-controls="pHis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 7.2L4 10M12 8v4.5l3 2"/></svg><b>History</b><span id="nHis"></span></button></div>
+    <dl><div><dt>Depth now</dt><dd id="nowD"></dd></div><div><dt>Deepest dive</dt><dd id="nowB"></dd></div></dl>
+    <button id="logX" type="button">Close <kbd data-key="KeyL">L</kbd></button>
+  </nav>
+  <section id="pMap" role="tabpanel" aria-labelledby="tMap" hidden>
+    <div class="sea"><canvas id="mapView" tabindex="0" role="application" aria-label="Map of the sea. Drag or use the arrow keys to move, plus and minus to zoom. All places are also in the list beside it."></canvas>
+      <div class="zoom"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zMe" type="button">Find me</button></div>
+      <div class="layers"><button id="lLife" type="button" aria-pressed="true">Animals met</button><button id="lPath" type="button" aria-pressed="true">My path</button></div></div>
+    <aside id="mapSide"></aside>
+  </section>
+  <section id="pAni" role="tabpanel" aria-labelledby="tAni" hidden>
+    <header><input id="find" type="search" placeholder="Find an animal" aria-label="Find an animal" autocomplete="off" spellcheck="false" enterkeyhint="search"><div id="zones" role="group" aria-label="Jump to a depth"></div></header>
+    <div id="aniList"></div>
+  </section>
+  <section id="pHis" role="tabpanel" aria-labelledby="tHis" hidden><div id="hisList"></div></section>
+  <section id="info" class="sheet" hidden><header><button id="infoX" type="button">Back</button><div><h2></h2><em></em></div></header><div class="page"><div><figure class="real"><img alt=""><figcaption></figcaption></figure><figure><canvas width="480" height="184"></canvas><figcaption>In the game</figcaption></figure></div><div><p class="fact"></p><p class="also"></p><dl></dl><button id="infoMap" type="button">Show where I met it</button><p class="srcs"></p></div></div></section>
+  <section id="past" class="sheet" hidden><header><button id="pastX" type="button">Back</button><div><h2></h2><em></em></div></header><div class="page"><div class="left"></div><div class="right"></div></div></section>
+  <div class="boot" aria-hidden="true"><b>Manong<br>Diver</b><i></i></div>
+</div>
+</dialog>
+<p id="nogl" hidden>This game needs WebGL, and this browser has it turned off. Try a current version of Chrome, Edge, Firefox or Safari.</p>
+<div id="gone" role="alert" hidden><p>The graphics card of your computer stopped for a moment, so the picture stands still. Your progress is saved, and the game starts again with a lighter picture.</p><button type="button" class="big">Start again</button></div>
+<script type="module" src="js/load.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

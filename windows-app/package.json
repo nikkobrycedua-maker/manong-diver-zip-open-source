@@ -1,0 +1,9 @@
+{
+  "name": "manong-diver",
+  "productName": "Manong Diver",
+  "version": "1.63.0",
+  "description": "A 3D ocean diving game",
+  "author": "Creator",
+  "license": "MIT",
+  "main": "main.js"
+}
