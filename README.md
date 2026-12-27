@@ -15,27 +15,17 @@ It runs in your browser or as a Windows app. It has no account, no ads and no on
 
 ## Download
 
-Both downloads are on the **[Releases page](../../releases/latest)**.
+| Download | For |
+| --- | --- |
+| **[The game and its source code (zip)](../../archive/refs/heads/main.zip)**, about 115 MB | Playing in a browser on Windows, Mac or Linux, putting it on a website, or changing it |
+| **[The Windows app](../../../manong-diver-zip-window-easy-download)**, 258 MB | Playing on a Windows 10 or 11 computer. The easiest way: extract and double-click |
 
-| Download | Size | For |
-| --- | --- | --- |
-| **[Manong-Diver-Windows.zip](../../releases/latest/download/Manong-Diver-Windows.zip)** | 258 MB | Playing on a Windows 10 or 11 computer (64-bit). The easiest way |
-| **[manong-diver.zip](../../releases/latest/download/manong-diver.zip)** | 112 MB | The game itself, to play in a browser, put on a website, or change |
+The first link does the same as the green **Code** button at the top of this page, then **Download ZIP**. You can also use git, with the address that the button shows.
 
-### Play on Windows
+### Play in a browser
 
-1. Download **Manong-Diver-Windows.zip**.
-2. Right-click the zip and choose **Extract All**. Don't start the game from inside the zip.
-3. Open the new folder and double-click **Manong Diver.exe**.
-
-The app isn't signed, because a signature costs money every year, so Windows may show "Windows protected your PC". If you downloaded it from this page, click **More info**, then **Run anyway**.
-
-To remove the game, delete the folder. Your progress is in `%APPDATA%\Manong Diver`.
-
-### Play in a browser (Windows, Mac or Linux)
-
-1. Download **manong-diver.zip** and extract it.
-2. Open a terminal in that folder and start a small web server. With [Python](https://www.python.org/downloads/) installed, that is:
+1. Download the zip and extract it.
+2. Open a terminal in the extracted folder, the one with `index.html` in it, and start a small web server. With [Python](https://www.python.org/downloads/) installed, that is:
 
        python3 -m http.server
 
@@ -44,13 +34,9 @@ To remove the game, delete the folder. Your progress is in `%APPDATA%\Manong Div
 
 Opening `index.html` with a double click does not work, because a browser does not let such a page load its own files.
 
-### Get the source code
-
-Click the green **Code** button at the top of this page, then **Download ZIP**. Or use git, with the address that the same button shows. It holds everything in `manong-diver.zip`, plus the scripts that made the 3D models and the Windows app.
-
 ### Put it on a website
 
-Upload the contents of `manong-diver.zip` to any host for static websites, with `index.html` at the top. There is nothing to build and no server program or database. Keep the file names exactly as they are, because many hosts tell capital and small letters apart. Read `CREDITS.md` first: it has notes about the sounds, the moves and three portraits.
+Upload `index.html`, `LICENSE`, `CREDITS.md` and the folders `css`, `js`, `models`, `photos`, `pictures` and `sounds` to any host for static websites. There is nothing to build and no server program or database. Keep the file names exactly as they are, because many hosts tell capital and small letters apart. Read [CREDITS.md](CREDITS.md) first: it has notes about the sounds, the moves and three portraits.
 
 ## What you can do
 
